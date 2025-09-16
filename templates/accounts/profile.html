@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Perfil - SportMarket{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Mi Perfil</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ u_form.first_name.id_for_label }}" class="form-label">Nombre</label>
+                                {{ u_form.first_name }}
+                                {% if u_form.first_name.errors %}
+                                    <div class="text-danger small">{{ u_form.first_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ u_form.last_name.id_for_label }}" class="form-label">Apellido</label>
+                                {{ u_form.last_name }}
+                                {% if u_form.last_name.errors %}
+                                    <div class="text-danger small">{{ u_form.last_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ u_form.username.id_for_label }}" class="form-label">Nombre de Usuario</label>
+                            {{ u_form.username }}
+                            {% if u_form.username.errors %}
+                                <div class="text-danger small">{{ u_form.username.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ u_form.email.id_for_label }}" class="form-label">Email</label>
+                            {{ u_form.email }}
+                            {% if u_form.email.errors %}
+                                <div class="text-danger small">{{ u_form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ u_form.phone.id_for_label }}" class="form-label">Teléfono</label>
+                            {{ u_form.phone }}
+                            {% if u_form.phone.errors %}
+                                <div class="text-danger small">{{ u_form.phone.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ u_form.address.id_for_label }}" class="form-label">Dirección</label>
+                            {{ u_form.address }}
+                            {% if u_form.address.errors %}
+                                <div class="text-danger small">{{ u_form.address.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                {{ p_form.is_seller }}
+                                <label class="form-check-label" for="{{ p_form.is_seller.id_for_label }}">
+                                    Soy vendedor
+                                </label>
+                            </div>
+                            <small class="text-muted">Activa esta opción si quieres vender productos en SportMarket</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-dark">
+                            <i class="fas fa-save me-2"></i>Actualizar Perfil
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Información de la Cuenta</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user fa-2x text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mb-3">
+                        <h5>{{ user.get_full_name|default:user.username }}</h5>
+                        <p class="text-muted">{{ user.email }}</p>
+                    </div>
+                    
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between">
+                            <span>Miembro desde:</span>
+                            <span>{{ user.date_joined|date:"M Y" }}</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between">
+                            <span>Tipo de cuenta:</span>
+                            <span>
+                                {% if user.is_seller %}
+                                    <span class="badge bg-success">Vendedor</span>
+                                {% else %}
+                                    <span class="badge bg-primary">Comprador</span>
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    {% if user.is_seller %}
+                    <div class="mt-3">
+                        <a href="{% url 'marketplace:sell_product' %}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-plus me-2"></i>Publicar Producto
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">Acciones Rápidas</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'marketplace:my_orders' %}" class="btn btn-outline-dark">
+                            <i class="fas fa-shopping-bag me-2"></i>Mis Órdenes
+                        </a>
+                        <a href="{% url 'marketplace:cart' %}" class="btn btn-outline-dark">
+                            <i class="fas fa-shopping-cart me-2"></i>Mi Carrito
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

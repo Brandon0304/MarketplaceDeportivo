@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SportMarket - El Marketplace Deportivo #1{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-dark text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">El Marketplace Deportivo #1</h1>
+                <p class="lead mb-4">Compra y vende equipos deportivos con la comunidad más grande de atletas</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'marketplace:product_list' %}" class="btn btn-light btn-lg">
+                        Explorar Productos
+                    </a>
+                    <a href="{% url 'marketplace:sell_product' %}" class="btn btn-outline-light btn-lg">
+                        Vender mi Equipo
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/hero-sports.jpg' %}" alt="Equipos deportivos" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose SportMarket Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">¿Por qué elegir SportMarket?</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-users fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Comunidad Activa</h5>
+                        <p class="card-text text-muted">Miles de deportistas compran y venden equipos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Compra Segura</h5>
+                        <p class="card-text text-muted">Protección del comprador en todas las transacciones</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-chart-line fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Mejores Precios</h5>
+                        <p class="card-text text-muted">Encuentra ofertas increíbles en equipos deportivos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-bolt fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="card-title">Envío Rápido</h5>
+                        <p class="card-text text-muted">Recibe tus productos en tiempo récord</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <h2 class="fw-bold mb-0">Productos Destacados</h2>
+            <a href="{% url 'marketplace:product_list' %}" class="btn btn-outline-dark">
+                Ver Todos
+            </a>
+        </div>
+        
+        {% if featured_products %}
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm product-card">
+                    <div class="position-relative">
+                        {% if product.images.first %}
+                            <img src="{{ product.images.first.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'images/placeholder-product.jpg' %}" class="card-img-top" alt="{{ product.name }}">
+                        {% endif %}
+                        <span class="badge bg-success position-absolute top-0 end-0 m-2">Nuevo</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="text-muted small mb-2">{{ product.store.name }}</p>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-muted small">4.8 (156)</span>
+                        </div>
+                        <h4 class="text-primary fw-bold mb-3">${{ product.price }}</h4>
+                        <div class="mt-auto">
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'marketplace:product_detail' product.id %}" class="btn btn-outline-dark flex-fill">
+                                    Ver Detalles
+                                </a>
+                                <a href="{% url 'marketplace:add_to_cart' product.id %}" class="btn btn-dark">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <p class="text-muted">No hay productos destacados disponibles en este momento.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="bg-light p-5 rounded">
+                    <h3 class="fw-bold mb-3">¿Tienes equipo deportivo que ya no usas?</h3>
+                    <p class="text-muted mb-4">Únete a miles de usuarios que ya están ganando dinero vendiendo su equipo deportivo</p>
+                    <a href="{% url 'marketplace:sell_product' %}" class="btn btn-dark btn-lg">
+                        Comenzar a Vender
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
